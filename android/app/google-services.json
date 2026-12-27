@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "248584306030",
+    "project_id": "ai-quiz-generator-8cf79",
+    "storage_bucket": "ai-quiz-generator-8cf79.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:248584306030:android:07253414279da44188557f",
+        "android_client_info": {
+          "package_name": "com.example.ai_quiz_generator"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC9-ad1_RupiBmmHm7TVgJqnBF8-O2Hehk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
