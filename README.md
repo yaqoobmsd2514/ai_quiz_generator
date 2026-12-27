@@ -1,58 +1,101 @@
+<div align="center">
+
+<img src="assets/icon/app_icon.png" width="110" alt="AI Quiz Generator icon">
+
 # AI Quiz Generator
 
-A Flutter (Material 3) app that turns study material into multiple choice, short or long question quizzes, with PDF and Word export.
+**Turn your study material into a ready-to-print quiz in minutes.**
 
-## Run it
+![Flutter](https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white)
+![Dart](https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&logo=dart&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-DD2C00?style=for-the-badge&logo=firebase&logoColor=white)
+![Gemini](https://img.shields.io/badge/Google_Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)
 
-1. Install [Flutter](https://docs.flutter.dev/get-started/install) (current stable) and Python 3.
-2. Get a Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey).
-3. In this folder:
+</div>
 
-```bash
-python setup.py          # creates android/ios/web, installs packages and icons
-flutter run --dart-define=GEMINI_API_KEY=your_key
+---
+
+## ✨ Features
+
+| | Feature | Details |
+|---|---|---|
+| 📄 | **Many file types** | PDF, PPTX, DOC, DOCX, TXT or pasted text |
+| 🤖 | **AI questions** | Multiple choice, short and long questions |
+| 🎯 | **Your choice** | 1 to 50 questions: Easy, Medium or Hard |
+| ✏️ | **Full editing** | Add, edit, delete or regenerate questions |
+| 📥 | **Export** | PDF or Word, with or without answers |
+| 🔐 | **Accounts** | Email or guest sign-in with saved history |
+| 🌙 | **Themes** | Light and dark mode |
+
+## 🔄 How it works
+
+```text
+📤 Upload  ➜  ⚙️ Choose options  ➜  🤖 Generate  ➜  ✏️ Review  ➜  📥 Download
 ```
 
-Android APK: `flutter build apk --release --dart-define=GEMINI_API_KEY=your_key`
+## 🚀 Getting started
 
-Another model: add `--dart-define=GEMINI_MODEL=model-id` (default `gemini-3.8-flash`).
+**You need:** [Flutter](https://docs.flutter.dev/get-started/install) and a [Gemini API key](https://aistudio.google.com/apikey).
 
-Tests: `flutter test`
+```bash
+git clone https://github.com/yaqoobmsd2514/ai_quiz_generator.git
+cd ai_quiz_generator
+flutter create . --platforms="web,android"
+flutter pub get
+flutter run -d chrome --dart-define=GEMINI_API_KEY=your_key
+```
 
-## Accounts and saved history (optional)
+> [!IMPORTANT]
+> Replace `your_key` with your own key, and never save it in a project file.
+> If `test/widget_test.dart` is created, delete it (it belongs to Flutter's sample app).
 
-Without this, everything works except sign in; history lasts until the app closes.
+<details>
+<summary><b>🔥 Firebase setup (optional, for sign-in and history)</b></summary>
 
-1. Create a project at [Firebase](https://console.firebase.google.com).
-2. Enable **Authentication** (Email/Password and Anonymous) and **Firestore**.
-3. Run:
+<br>
+
+1. Create a project in the [Firebase console](https://console.firebase.google.com).
+2. Enable **Email/Password** and **Anonymous** sign-in.
+3. Create a **Firestore** database and publish the rules in `firestore.rules`.
+4. Run:
 
 ```bash
 dart pub global activate flutterfire_cli
-flutterfire configure     # overwrites lib/firebase_options.dart
+flutterfire configure
 ```
 
-4. Paste `firestore.rules` into Firestore > Rules and publish.
+</details>
 
-## Before you publish the app
+## 📁 Project structure
 
-- **API key:** a key passed with `--dart-define` is compiled into the app and can be extracted. Fine for personal use or a class demo. For public release, move the Gemini call to your own server or use Firebase AI Logic with App Check.
-- **Syncfusion:** `syncfusion_flutter_pdf` (reads PDF text) needs a free Community License or a paid one. Check the terms.
-- **Privacy:** the text of the uploaded document is sent to Google's Gemini API.
-
-## Layout
-
-```
+```text
 lib/
-  main.dart, theme.dart, models.dart, validation.dart, app_state.dart
-  screens/    home, create, generating, preview, history, account
-  widgets/    shared parts, dialogs, edit and download sheets
-  services/   text extraction, Gemini, PDF export, DOCX export
-assets/       fonts and app icon
+├── screens/     # Home, Create, Generating, Preview, History, Account
+├── services/    # Text extraction, Gemini, PDF and Word export
+├── widgets/     # Reusable UI parts
+└── main.dart    # App entry point
+assets/          # Fonts and app icon
+design/          # Original UI design
+test/            # Tests
 ```
 
-## Limits
+## ⚠️ Good to know
 
-- Scanned PDFs (pictures of pages) are not read: there is no OCR.
-- PDF export covers Latin, Greek, Cyrillic and common symbols. Right-to-left and Asian scripts need an extra font and layout work.
-- Fonts: Plus Jakarta Sans and Source Serif 4 (SIL Open Font License), DejaVu Sans (DejaVu Fonts License).
+- Scanned PDFs (pictures of pages) cannot be read.
+- PDF export does not properly support Urdu, Arabic or Asian scripts.
+- Document text is sent to the Google Gemini API.
+- An API key built into a released app can be extracted.
+- `syncfusion_flutter_pdf` requires a Syncfusion community or paid license.
+
+## 👨‍💻 Author
+
+**Muhammad Yaqoob**
+[![GitHub](https://img.shields.io/badge/GitHub-yaqoobmsd2514-181717?logo=github)](https://github.com/yaqoobmsd2514)
+
+---
+
+<div align="center">
+
+⭐ *If you like this project, give it a star!* ⭐
+
+</div>
